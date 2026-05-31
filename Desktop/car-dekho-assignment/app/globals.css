@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme variables */
+:root {
+  --bg: 248, 250, 255;
+  --panel: 255, 255, 255;
+  --muted: 100, 116, 139;
+  --text: 15, 23, 42;
+  --accent-start: 79, 70, 229;
+  --accent-end: 37, 99, 235;
+}
+
+.dark {
+  --bg: 10, 14, 25;
+  --panel: 18, 24, 37;
+  --muted: 148, 163, 184;
+  --text: 243, 244, 246;
+  --accent-start: 99, 102, 241;
+  --accent-end: 59, 130, 246;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at top left, rgba(var(--accent-start), 0.12), transparent 20%),
+    radial-gradient(circle at bottom right, rgba(var(--accent-end), 0.1), transparent 18%);
+}
+
+/* Subtle background gradient for hero and panels */
+.bg-accent-gradient {
+  background: linear-gradient(90deg, rgba(var(--accent-start),0.08), rgba(var(--accent-end),0.06));
+}
+
+/* Card panel base */
+.panel {
+  background-color: rgb(var(--panel));
+  color: rgb(var(--text));
+  border: 1px solid rgba(0,0,0,0.04);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px rgba(16,24,40,0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Smooth transitions */
+button,
+input,
+select,
+textarea {
+  @apply transition-colors duration-200;
+}
+
+/* Form input base for consistent, theme-aware inputs */
+.form-input {
+  @apply w-full rounded-lg px-4 py-2.5 border shadow-sm placeholder-gray-400 text-sm;
+  background-color: rgba(var(--panel) , 1);
+}
+
+/* Use Tailwind utilities where possible for hover/focus/dark handling */
+.form-input:focus {
+  outline: none;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06), 0 0 0 4px rgba(var(--accent-start), 0.06);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--panel), 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--muted), 0.6);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--muted), 0.9);
+}
